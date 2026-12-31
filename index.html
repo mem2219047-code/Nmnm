@@ -172,7 +172,7 @@
       font-family: 'Cairo', sans-serif;
       font-size: 18px;
       text-align: center;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
     }
 
     .pass-box input::placeholder {
@@ -451,7 +451,15 @@
       </div>
 
       <div class="pass-box" id="passBox">
-        <input type="password" id="passwordInput" placeholder="اكتب الباسورد..." autocomplete="off" />
+        <input
+          type="text"
+          id="passwordInput"
+          placeholder="اكتب الباسورد..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
         <button class="pass-btn" id="unlockBtn" aria-label="دخول">←</button>
       </div>
       <div class="hint-text">اكتب الباسورد الصح لفتح الرسالة</div>
@@ -551,15 +559,20 @@
     const errorMsg = document.getElementById('errorMsg');
     const lockAgainBtn = document.getElementById('lockAgainBtn');
 
+    function normalizePass(str) {
+      return str.replace(/\s+/g, ' ').trim().toUpperCase();
+    }
+
     function tryUnlock() {
-      const val = passwordInput.value.trim().toUpperCase();
-      if (val === CORRECT_PASS) {
+      const val = normalizePass(passwordInput.value);
+      const target = normalizePass(CORRECT_PASS);
+      if (val === target || val.replace(/\s+/g, '') === target.replace(/\s+/g, '')) {
         errorMsg.textContent = '';
         lockScreen.classList.add('hidden');
         mainContent.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        errorMsg.textContent = '  ❤️غلط ي قطتي ';
+        errorMsg.textContent = 'غلط ي قطتي ❤️';
         passBox.classList.remove('shake');
         void passBox.offsetWidth;
         passBox.classList.add('shake');
@@ -597,22 +610,33 @@
 
     function updateCounter() {
       const now = new Date();
-      const elapsed = Math.max(0, now - startDate);
-      const totalSeconds = Math.floor(elapsed / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      setValueWithPulse('days', days);
-      setValueWithPulse('hours', String(hours).padStart(2, '0'));
-      setValueWithPulse('minutes', String(minutes).padStart(2, '0'));
-      setValueWithPulse('seconds', String(seconds).padStart(2, '0'));
-
+      const diffMs = startDate - now;
       const statusEl = document.getElementById('counterStatus');
-      if (now < startDate) {
-        statusEl.textContent = 'يبدأ الحساب يوم 1/6/2026';
+
+      if (diffMs > 0) {
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        setValueWithPulse('days', days);
+        setValueWithPulse('hours', String(hours).padStart(2, '0'));
+        setValueWithPulse('minutes', String(minutes).padStart(2, '0'));
+        setValueWithPulse('seconds', String(seconds).padStart(2, '0'));
+        statusEl.textContent = `باقي على 1/6/2026: ${days} يوم`;
       } else {
+        const elapsedMs = now - startDate;
+        const totalSeconds = Math.floor(elapsedMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        setValueWithPulse('days', days);
+        setValueWithPulse('hours', String(hours).padStart(2, '0'));
+        setValueWithPulse('minutes', String(minutes).padStart(2, '0'));
+        setValueWithPulse('seconds', String(seconds).padStart(2, '0'));
         statusEl.textContent = `المدة اللي عدّت من 1/6/2026 لحد دلوقتي: ${days} يوم`;
       }
     }
