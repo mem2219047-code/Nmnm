@@ -339,3 +339,167 @@
 
     .footer-note {
       text-align: center;
+    }
+
+    .footer-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: 40px;
+    }
+
+    .replay-btn {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(247, 238, 220, 0.45);
+      color: var(--cream);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer"></div>
+
+  <main class="container">
+    <section class="lock-screen" id="lockScreen">
+      <div class="envelope-wrap">
+        <div class="envelope-top-title">happy new year</div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+        <div class="wax-seal"></div>
+      </div>
+
+      <form class="pass-form" id="passForm" autocomplete="off">
+        <input
+          type="text"
+          id="passwordInput"
+          placeholder="اكتب الباسورد..."
+          autocorrect="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <button type="submit" class="pass-btn" id="unlockBtn" aria-label="دخول">←</button>
+      </form>
+
+      <div class="hint-text">اكتب الباسورد الصح لفتح الرسالة</div>
+      <div class="error-msg" id="errorMsg"></div>
+    </section>
+
+    <section class="content" id="mainContent">
+      <article class="letter-card">
+        <div class="letter-heading">my fav person</div>
+        <p class="letter-text">سنة جديدة بتبدأ وبجد عايز أقولك إن أنا مبسوط إننا سوا وبوجودك دايمًا، ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات ❤️
+يمكن مش عارف السنة دي مخبيالنا إيه بس عارف إني عايز أعيشها معاكي، وأكون سبب دايمًا في ضحكتك، وأفضل دايمًا معاكي.</p>
+        <div class="letter-extra">وأنا مش هبعد عنك بسهولة، ده أنا عرفتك ثم حبيتك ثم عشقتك، وعايزك تفهمي إني مش هسيبك بسهولة ❤️❤️<span class="love-highlight">I love you</span></div>
+      </article>
+
+      <section>
+        <h2 class="section-title">العدّاد من 1/6/2026</h2>
+        <div class="counter-box">
+          <div class="counter-grid">
+            <div class="time-card"><div class="time-num" id="days">0</div><div class="time-label">DAYS</div></div>
+            <div class="time-card"><div class="time-num" id="hours">00</div><div class="time-label">HOURS</div></div>
+            <div class="time-card"><div class="time-num" id="minutes">00</div><div class="time-label">MINS</div></div>
+            <div class="time-card"><div class="time-num" id="seconds">00</div><div class="time-label">SECS</div></div>
+          </div>
+          <div class="counter-sub" id="counterStatus"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">تواريخ مش هننساها</h2>
+        <div class="timeline">
+          <div class="memory-item"><div class="memory-date">7 / 6 / 2026</div><div class="memory-text">اول مره اشوفك</div></div>
+          <div class="memory-item"><div class="memory-date">15 / 11 / 2026</div><div class="memory-text">فاكره التاريخ ده</div></div>
+          <div class="memory-item"><div class="memory-date">19 / 11 / 2026</div><div class="memory-text">اليوم الي اتنحت في عليكي 😂</div></div>
+          <div class="memory-item"><div class="memory-date">26 / 11 / 2026</div><div class="memory-text">اول مره احضنك</div></div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        <div class="footer-script">happy new year ❤️</div>
+        <button type="button" class="replay-btn" id="lockAgainBtn">قفل الرسالة</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const snowLayer = document.getElementById('snowLayer');
+      if (snowLayer) {
+        const flakes = ['❄', '❅', '✦', '•'];
+        for (let i = 0; i < 34; i++) {
+          const el = document.createElement('div');
+          el.className = 'flake';
+          el.textContent = flakes[i % flakes.length];
+          el.style.left = Math.random() * 100 + '%';
+          el.style.fontSize = (10 + Math.random() * 14) + 'px';
+          el.style.animationDuration = (7 + Math.random() * 10) + 's';
+          el.style.animationDelay = (-Math.random() * 12) + 's';
+          snowLayer.appendChild(el);
+        }
+      }
+
+      const CORRECT_PASS = 'MY CAT';
+      const passForm = document.getElementById('passForm');
+      const lockScreen = document.getElementById('lockScreen');
+      const mainContent = document.getElementById('mainContent');
+      const passwordInput = document.getElementById('passwordInput');
+      const errorMsg = document.getElementById('errorMsg');
+      const lockAgainBtn = document.getElementById('lockAgainBtn');
+
+      function normalizePass(str) {
+        return String(str || '').replace(/\s+/g, '').toUpperCase();
+      }
+
+      function tryUnlock(event) {
+        if (event) event.preventDefault();
+        const entered = normalizePass(passwordInput.value);
+        const expected = normalizePass(CORRECT_PASS);
+
+        if (entered === expected) {
+          errorMsg.textContent = '';
+          lockScreen.classList.add('hidden');
+          mainContent.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          errorMsg.textContent = 'غلط ي قطتي ❤️';
+          passForm.classList.remove('shake');
+          void passForm.offsetWidth;
+          passForm.classList.add('shake');
+        }
+      }
+
+      passForm.addEventListener('submit', tryUnlock);
+
+      lockAgainBtn.addEventListener('click', function () {
+        passwordInput.value = '';
+        errorMsg.textContent = '';
+        mainContent.classList.remove('active');
+        lockScreen.classList.remove('hidden');
+      });
+
+      const startDate = new Date(2026, 5, 1, 0, 0, 0);
+      function updateCounter() {
+        const now = new Date();
+        const diff = startDate - now;
+        const ms = diff > 0 ? diff : Math.max(0, now - startDate);
+        const total = Math.floor(ms / 1000);
+
+        document.getElementById('days').textContent = Math.floor(total / 86400);
+        document.getElementById('hours').textContent = String(Math.floor((total % 86400) / 3600)).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(total % 60).padStart(2, '0');
+
+        document.getElementById('counterStatus').textContent = diff > 0
+          ? `باقي على 1/6/2026: ${Math.floor(total / 86400)} يوم`
+          : `المدة اللي عدّت من 1/6/2026 لحد دلوقتي: ${Math.floor(total / 86400)} يوم`;
+      }
+
+      updateCounter();
+      setInterval(updateCounter, 1000);
+    })();
+  </script>
+</body>
+</html>
