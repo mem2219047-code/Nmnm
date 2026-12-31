@@ -19,11 +19,7 @@
       --text-ink: #3a171c;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -34,328 +30,121 @@
       position: relative;
     }
 
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .flake {
-      position: absolute;
-      top: -20px;
-      color: rgba(255, 255, 255, 0.85);
-      user-select: none;
-      animation: fall linear infinite;
-    }
-
+    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .flake { position: absolute; top: -20px; color: rgba(255,255,255,.85); animation: fall linear infinite; }
     @keyframes fall {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-      15%, 85% { opacity: 0.9; }
+      15%, 85% { opacity: .9; }
       100% { transform: translateY(105vh) translateX(28px) rotate(360deg); opacity: 0; }
     }
 
     .container {
-      position: relative;
-      z-index: 2;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 36px 18px 80px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      position: relative; z-index: 2; max-width: 480px; margin: 0 auto;
+      padding: 36px 18px 90px; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
 
-    .lock-screen {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .lock-screen.hidden {
-      display: none;
-    }
+    .lock-screen { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .lock-screen.hidden { display: none; }
 
     .envelope-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 370px;
-      background: var(--cream);
-      border-radius: 14px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-      border-top: 14px solid #fff;
+      position: relative; width: 100%; max-width: 370px; background: var(--cream);
+      border-radius: 14px; box-shadow: 0 22px 50px rgba(0,0,0,.55);
+      overflow: hidden; border-top: 14px solid #fff;
     }
+    .envelope-top-title { text-align: center; font-family: 'Alex Brush', cursive; font-size: 38px; color: #7c1923; padding: 18px 12px 6px; }
+    .envelope-flap { height: 145px; background: linear-gradient(180deg, #f3e6cc 0%, #e7d4b3 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .envelope-body { height: 95px; background: linear-gradient(180deg, #efe1c5 0%, #e2cfa9 100%); }
+    .wax-seal { position: absolute; top: 122px; left: 50%; transform: translateX(-50%); width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #9b1d2b, var(--wax) 60%, var(--wax-dark)); pointer-events: none; }
 
-    .envelope-top-title {
-      text-align: center;
-      font-family: 'Alex Brush', cursive;
-      font-size: 38px;
-      color: #7c1923;
-      padding: 18px 12px 6px;
-    }
+    .pass-form { width: 100%; max-width: 310px; display: flex; align-items: center; gap: 10px; border-bottom: 1.5px solid rgba(247,238,220,.45); padding: 8px 6px; }
+    .pass-form input { flex: 1; background: transparent; border: none; outline: none; color: var(--cream); font-family: 'Cairo', sans-serif; font-size: 18px; text-align: center; letter-spacing: 3px; }
+    .pass-form input::placeholder { color: rgba(247,238,220,.55); letter-spacing: 1px; font-size: 15px; }
+    .pass-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(247,238,220,.65); background: rgba(255,255,255,.12); color: var(--cream); font-size: 20px; cursor: pointer; touch-action: manipulation; }
 
-    .envelope-flap {
-      height: 145px;
-      background: linear-gradient(180deg, #f3e6cc 0%, #e7d4b3 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-    }
-
-    .envelope-body {
-      height: 95px;
-      background: linear-gradient(180deg, #efe1c5 0%, #e2cfa9 100%);
-    }
-
-    .wax-seal {
-      position: absolute;
-      top: 122px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #9b1d2b, var(--wax) 60%, var(--wax-dark));
-      pointer-events: none;
-    }
-
-    .pass-form {
-      width: 100%;
-      max-width: 310px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1.5px solid rgba(247, 238, 220, 0.45);
-      padding: 8px 6px;
-    }
-
-    .pass-form input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--cream);
-      font-family: 'Cairo', sans-serif;
-      font-size: 18px;
-      text-align: center;
-      letter-spacing: 3px;
-    }
-
-    .pass-form input::placeholder {
-      color: rgba(247, 238, 220, 0.55);
-      letter-spacing: 1px;
-      font-size: 15px;
-    }
-
-    .pass-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(247, 238, 220, 0.65);
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--cream);
-      font-size: 20px;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .pass-btn:active {
-      transform: scale(0.95);
-    }
-
-    .hint-text {
-      font-size: 13px;
-      color: rgba(247, 238, 220, 0.75);
-      text-align: center;
-    }
-
-    .error-msg {
-      color: #ff6b81;
-      font-size: 16px;
-      font-weight: 800;
-      min-height: 24px;
-      text-align: center;
-    }
-
+    .hint-text { font-size: 13px; color: rgba(247,238,220,.75); text-align: center; }
+    .error-msg { color: #ff6b81; font-size: 16px; font-weight: 800; min-height: 24px; text-align: center; }
+    .shake { animation: shake .35s ease; }
     @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
+      0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)}
     }
 
-    .shake {
-      animation: shake 0.35s ease;
-    }
-
-    .content {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      gap: 34px;
-    }
-
-    .content.active {
-      display: flex;
-    }
+    .content { display: none; width: 100%; flex-direction: column; gap: 30px; }
+    .content.active { display: flex; }
 
     .letter-card {
-      background: var(--cream);
-      color: var(--text-ink);
-      border-radius: 14px;
-      padding: 28px 22px;
-      border: 8px solid #fff;
-      outline: 2px dashed rgba(109, 20, 29, 0.35);
-      outline-offset: -14px;
+      background: var(--cream); color: var(--text-ink); border-radius: 14px;
+      padding: 28px 22px; border: 8px solid #fff; outline: 2px dashed rgba(109,20,29,.35); outline-offset: -14px;
     }
+    .letter-heading { text-align: center; font-family: 'Alex Brush', cursive; font-size: 40px; color: #7c1923; margin-bottom: 12px; }
+    .letter-text { font-family: 'Amiri', serif; font-size: 20px; line-height: 1.9; text-align: center; white-space: pre-line; }
+    .letter-extra { margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(109,20,29,.25); font-size: 16.5px; font-weight: 700; line-height: 1.85; text-align: center; color: #4a0e16; }
+    .love-highlight { display: block; margin-top: 16px; font-size: 32px; font-weight: 800; color: var(--love-color); }
 
-    .letter-heading {
-      text-align: center;
-      font-family: 'Alex Brush', cursive;
-      font-size: 40px;
-      color: #7c1923;
-      margin-bottom: 12px;
-    }
+    .section-title { text-align: center; font-size: 26px; font-weight: 800; margin-bottom: 14px; }
 
-    .letter-text {
-      font-family: 'Amiri', serif;
-      font-size: 20px;
-      line-height: 1.9;
-      text-align: center;
-      white-space: pre-line;
-    }
+    .counter-box { background: rgba(255,255,255,.06); border: 1px solid rgba(247,238,220,.2); border-radius: 18px; padding: 22px 14px; }
+    .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .time-card { background: rgba(38,7,12,.72); border: 1px solid rgba(231,197,139,.35); border-radius: 12px; padding: 12px 6px; text-align: center; }
+    .time-num { font-size: 26px; font-weight: 800; color: var(--gold); }
+    .time-label { font-size: 11px; color: var(--cream-soft); margin-top: 4px; }
+    .counter-sub { text-align: center; font-size: 14px; color: var(--cream-soft); }
 
-    .letter-extra {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px dashed rgba(109, 20, 29, 0.25);
-      font-size: 16.5px;
-      font-weight: 700;
-      line-height: 1.85;
-      text-align: center;
-      color: #4a0e16;
-    }
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 18px; padding-right: 26px; }
+    .timeline::before { content: ''; position: absolute; right: 8px; top: 14px; bottom: 14px; width: 2px; background: rgba(247,238,220,.35); }
+    .memory-item { position: relative; background: var(--cream); color: var(--text-ink); border-radius: 12px; padding: 16px 18px; border-top: 10px solid #fff; }
+    .memory-date { font-size: 14px; font-weight: 700; color: #8b1e29; margin-bottom: 6px; direction: ltr; text-align: right; }
+    .memory-text { font-size: 18px; font-weight: 700; }
 
-    .love-highlight {
-      display: block;
-      margin-top: 16px;
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--love-color);
-    }
+    .media-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .media-card { background: var(--cream); color: var(--text-ink); border-radius: 14px; padding: 12px; border: 4px solid #fff; }
+    .media-card img { width: 100%; border-radius: 10px; display: block; max-height: 360px; object-fit: cover; }
+    .media-caption { margin-top: 8px; font-size: 15px; font-weight: 700; text-align: center; }
 
-    .section-title {
-      text-align: center;
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
+    .voice-list { display: flex; flex-direction: column; gap: 12px; }
+    .voice-card { background: rgba(255,255,255,.08); border: 1px solid rgba(247,238,220,.25); border-radius: 14px; padding: 12px 14px; }
+    .voice-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--gold); }
+    .voice-card audio { width: 100%; }
 
-    .counter-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(247, 238, 220, 0.2);
-      border-radius: 18px;
-      padding: 22px 14px;
-    }
-
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .time-card {
-      background: rgba(38, 7, 12, 0.72);
-      border: 1px solid rgba(231, 197, 139, 0.35);
-      border-radius: 12px;
-      padding: 12px 6px;
-      text-align: center;
-    }
-
-    .time-num {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .time-label {
-      font-size: 11px;
-      color: var(--cream-soft);
-      margin-top: 4px;
-    }
-
-    .counter-sub {
-      text-align: center;
-      font-size: 14px;
-      color: var(--cream-soft);
-    }
-
-    .timeline {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      padding-right: 26px;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      right: 8px;
-      top: 14px;
-      bottom: 14px;
-      width: 2px;
-      background: rgba(247, 238, 220, 0.35);
-    }
-
-    .memory-item {
-      position: relative;
-      background: var(--cream);
-      color: var(--text-ink);
-      border-radius: 12px;
-      padding: 16px 18px;
-      border-top: 10px solid #fff;
-    }
-
-    .memory-date {
-      font-size: 14px;
-      font-weight: 700;
-      color: #8b1e29;
-      margin-bottom: 6px;
-      direction: ltr;
-      text-align: right;
-    }
-
-    .memory-text {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .footer-note {
-      text-align: center;
-    }
-
-    .footer-script {
-      font-family: 'Alex Brush', cursive;
-      font-size: 40px;
-    }
-
+    .footer-note { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .footer-script { font-family: 'Alex Brush', cursive; font-size: 40px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .replay-btn {
-      margin-top: 14px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(247, 238, 220, 0.45);
-      color: var(--cream);
-      padding: 10px 24px;
-      border-radius: 999px;
-      font-family: 'Cairo', sans-serif;
-      cursor: pointer;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(247,238,220,.45);
+      color: var(--cream); padding: 10px 20px; border-radius: 999px; font-family: 'Cairo', sans-serif; cursor: pointer;
     }
+
+    /* لوحة التحكم */
+    .admin-modal {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(15, 3, 6, 0.88); backdrop-filter: blur(6px);
+      padding: 20px 14px; overflow-y: auto;
+    }
+    .admin-modal.open { display: flex; align-items: flex-start; justify-content: center; }
+    .admin-box {
+      width: 100%; max-width: 480px; background: #330910;
+      border: 1px solid rgba(231,197,139,.45); border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .admin-head { display: flex; justify-content: space-between; align-items: center; }
+    .admin-head h3 { font-size: 20px; color: var(--gold); }
+    .close-btn { background: transparent; border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--cream-soft); }
+    .field input, .field textarea {
+      width: 100%; background: rgba(0,0,0,.35); border: 1px solid rgba(247,238,220,.3);
+      border-radius: 10px; padding: 10px; color: #fff; font-family: 'Cairo', sans-serif; font-size: 14px;
+    }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .admin-btn {
+      flex: 1 1 45%; background: var(--wax); border: 1px solid var(--gold);
+      color: #fff; padding: 10px; border-radius: 10px; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer;
+    }
+    .admin-btn.secondary { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+    .admin-btn.danger { background: #5a1018; }
+    .admin-status { font-size: 13px; color: #9effc2; min-height: 20px; text-align: center; }
+    .record-box { display: flex; gap: 8px; align-items: center; }
   </style>
 </head>
 <body>
@@ -371,14 +160,7 @@
       </div>
 
       <form class="pass-form" id="passForm" autocomplete="off">
-        <input
-          type="text"
-          id="passwordInput"
-          placeholder="اكتب الباسورد..."
-          autocorrect="off"
-          autocapitalize="characters"
-          spellcheck="false"
-        />
+        <input type="text" id="passwordInput" placeholder="اكتب الباسورد..." autocorrect="off" autocapitalize="characters" spellcheck="false" />
         <button type="submit" class="pass-btn" id="unlockBtn" aria-label="دخول">←</button>
       </form>
 
@@ -387,6 +169,8 @@
     </section>
 
     <section class="content" id="mainContent">
+      <div id="extraLetters"></div>
+
       <article class="letter-card">
         <div class="letter-heading">my fav person</div>
         <p class="letter-text">سنة جديدة بتبدأ وبجد عايز أقولك إن أنا مبسوط إننا سوا وبوجودك دايمًا، ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات ❤️
@@ -409,7 +193,7 @@
 
       <section>
         <h2 class="section-title">تواريخ مش هننساها</h2>
-        <div class="timeline">
+        <div class="timeline" id="timelineList">
           <div class="memory-item"><div class="memory-date">7 / 6 / 2026</div><div class="memory-text">اول مره اشوفك</div></div>
           <div class="memory-item"><div class="memory-date">15 / 11 / 2026</div><div class="memory-text">فاكره التاريخ ده</div></div>
           <div class="memory-item"><div class="memory-date">19 / 11 / 2026</div><div class="memory-text">اليوم الي اتنحت في عليكي 😂</div></div>
@@ -417,15 +201,90 @@
         </div>
       </section>
 
+      <section id="photosSection" style="display:none;">
+        <h2 class="section-title">صورنا</h2>
+        <div class="media-grid" id="photosList"></div>
+      </section>
+
+      <section id="voicesSection" style="display:none;">
+        <h2 class="section-title">ريكوردات</h2>
+        <div class="voice-list" id="voicesList"></div>
+      </section>
+
       <div class="footer-note">
         <div class="footer-script">happy new year ❤️</div>
-        <button type="button" class="replay-btn" id="lockAgainBtn">قفل الرسالة</button>
+        <div class="btn-row">
+          <button type="button" class="replay-btn" id="openAdminBtn">لوحة التحكم</button>
+          <button type="button" class="replay-btn" id="lockAgainBtn">قفل الرسالة</button>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- نافذة لوحة التحكم -->
+  <div class="admin-modal" id="adminModal" aria-hidden="true">
+    <div class="admin-box">
+      <div class="admin-head">
+        <h3>لوحة التحكم</h3>
+        <button type="button" class="close-btn" id="closeAdminBtn">إغلاق</button>
+      </div>
+
+      <div id="adminAuthView">
+        <div class="field">
+          <label>باسورد لوحة التحكم</label>
+          <input type="password" id="adminPassInput" placeholder="اكتب الباسورد..." />
+        </div>
+        <button type="button" class="admin-btn" id="adminLoginBtn">دخول للوحة</button>
+      </div>
+
+      <div id="adminPanelView" style="display:none; flex-direction:column; gap:14px;">
+        <div class="field">
+          <label>إضافة رسالة جديدة (عنوان اختياري + نص)</label>
+          <input type="text" id="letterTitleInput" placeholder="مثال: my love" />
+          <textarea id="letterBodyInput" placeholder="اكتب الرسالة هنا..."></textarea>
+          <button type="button" class="admin-btn" id="addLetterBtn">إضافة رسالة</button>
+        </div>
+
+        <div class="field">
+          <label>إضافة تاريخ جديد</label>
+          <input type="text" id="memoryDateInput" placeholder="مثال: 31 / 12 / 2026" />
+          <input type="text" id="memoryTextInput" placeholder="مثال: أول سيلفي سوا" />
+          <button type="button" class="admin-btn" id="addMemoryBtn">إضافة تاريخ</button>
+        </div>
+
+        <div class="field">
+          <label>إضافة صورة (ملف من الجهاز أو رابط)</label>
+          <input type="file" id="photoFileInput" accept="image/*" />
+          <input type="url" id="photoUrlInput" placeholder="أو ضع رابط صورة مباشر..." />
+          <input type="text" id="photoCaptionInput" placeholder="تعليق تحت الصورة (اختياري)" />
+          <button type="button" class="admin-btn" id="addPhotoBtn">إضافة صورة</button>
+        </div>
+
+        <div class="field">
+          <label>تسجيل ريكورد صوتي</label>
+          <input type="text" id="voiceTitleInput" placeholder="اسم الريكورد (اختياري)" />
+          <div class="record-box">
+            <button type="button" class="admin-btn" id="startRecBtn">بدء التسجيل</button>
+            <button type="button" class="admin-btn secondary" id="stopRecBtn" disabled>إيقاف وحفظ</button>
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button type="button" class="admin-btn secondary" id="exportBtn">تصدير JSON</button>
+          <button type="button" class="admin-btn danger" id="clearDataBtn">مسح الإضافات</button>
+        </div>
+      </div>
+
+      <div class="admin-status" id="adminStatus"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      const CORRECT_PASS = 'MY CAT';
+      const ADMIN_PASS = 'mi2219047';
+      const STORAGE_KEY = 'nmnm_gift_data_v1';
+
       const snowLayer = document.getElementById('snowLayer');
       if (snowLayer) {
         const flakes = ['❄', '❅', '✦', '•'];
@@ -441,7 +300,6 @@
         }
       }
 
-      const CORRECT_PASS = 'MY CAT';
       const passForm = document.getElementById('passForm');
       const lockScreen = document.getElementById('lockScreen');
       const mainContent = document.getElementById('mainContent');
@@ -449,16 +307,11 @@
       const errorMsg = document.getElementById('errorMsg');
       const lockAgainBtn = document.getElementById('lockAgainBtn');
 
-      function normalizePass(str) {
-        return String(str || '').replace(/\s+/g, '').toUpperCase();
-      }
+      function norm(s) { return String(s || '').replace(/\s+/g, '').toUpperCase(); }
 
-      function tryUnlock(event) {
-        if (event) event.preventDefault();
-        const entered = normalizePass(passwordInput.value);
-        const expected = normalizePass(CORRECT_PASS);
-
-        if (entered === expected) {
+      passForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (norm(passwordInput.value) === norm(CORRECT_PASS)) {
           errorMsg.textContent = '';
           lockScreen.classList.add('hidden');
           mainContent.classList.add('active');
@@ -469,9 +322,7 @@
           void passForm.offsetWidth;
           passForm.classList.add('shake');
         }
-      }
-
-      passForm.addEventListener('submit', tryUnlock);
+      });
 
       lockAgainBtn.addEventListener('click', function () {
         passwordInput.value = '';
@@ -480,23 +331,286 @@
         lockScreen.classList.remove('hidden');
       });
 
+      // بيانات الإضافات
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { letters: [], memories: [], photos: [], voices: [] };
+          const parsed = JSON.parse(raw);
+          return {
+            letters: Array.isArray(parsed.letters) ? parsed.letters : [],
+            memories: Array.isArray(parsed.memories) ? parsed.memories : [],
+            photos: Array.isArray(parsed.photos) ? parsed.photos : [],
+            voices: Array.isArray(parsed.voices) ? parsed.voices : []
+          };
+        } catch (_) {
+          return { letters: [], memories: [], photos: [], voices: [] };
+        }
+      }
+
+      let giftData = loadData();
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(giftData));
+          return true;
+        } catch (_) {
+          setStatus('المساحة ممتلئة (غالباً بسبب حجم الصور/الريكوردات). استخدم تصدير أو قلل الحجم.');
+          return false;
+        }
+      }
+
+      function renderAll() {
+        const extraLettersEl = document.getElementById('extraLetters');
+        extraLettersEl.innerHTML = '';
+        giftData.letters.forEach(function (item) {
+          const art = document.createElement('article');
+          art.className = 'letter-card';
+          art.style.marginBottom = '18px';
+          const h = document.createElement('div');
+          h.className = 'letter-heading';
+          h.textContent = item.title || 'رسالة جديدة';
+          const p = document.createElement('p');
+          p.className = 'letter-text';
+          p.textContent = item.body || '';
+          art.appendChild(h);
+          art.appendChild(p);
+          extraLettersEl.appendChild(art);
+        });
+
+        const timelineEl = document.getElementById('timelineList');
+        timelineEl.querySelectorAll('.memory-item.custom-memory').forEach(n => n.remove());
+        giftData.memories.forEach(function (m) {
+          const div = document.createElement('div');
+          div.className = 'memory-item custom-memory';
+          const d = document.createElement('div');
+          d.className = 'memory-date';
+          d.textContent = m.date || '';
+          const t = document.createElement('div');
+          t.className = 'memory-text';
+          t.textContent = m.text || '';
+          div.appendChild(d);
+          div.appendChild(t);
+          timelineEl.appendChild(div);
+        });
+
+        const photosSection = document.getElementById('photosSection');
+        const photosList = document.getElementById('photosList');
+        photosList.innerHTML = '';
+        if (giftData.photos.length) {
+          photosSection.style.display = 'block';
+          giftData.photos.forEach(function (ph) {
+            const card = document.createElement('div');
+            card.className = 'media-card';
+            const img = document.createElement('img');
+            img.src = ph.src;
+            img.alt = ph.caption || 'صورة';
+            card.appendChild(img);
+            if (ph.caption) {
+              const cap = document.createElement('div');
+              cap.className = 'media-caption';
+              cap.textContent = ph.caption;
+              card.appendChild(cap);
+            }
+            photosList.appendChild(card);
+          });
+        } else {
+          photosSection.style.display = 'none';
+        }
+
+        const voicesSection = document.getElementById('voicesSection');
+        const voicesList = document.getElementById('voicesList');
+        voicesList.innerHTML = '';
+        if (giftData.voices.length) {
+          voicesSection.style.display = 'block';
+          giftData.voices.forEach(function (v) {
+            const card = document.createElement('div');
+            card.className = 'voice-card';
+            const title = document.createElement('div');
+            title.className = 'voice-title';
+            title.textContent = v.title || 'ريكورد صوتي';
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.src = v.src;
+            card.appendChild(title);
+            card.appendChild(audio);
+            voicesList.appendChild(card);
+          });
+        } else {
+          voicesSection.style.display = 'none';
+        }
+      }
+
+      renderAll();
+
+      // لوحة التحكم
+      const adminModal = document.getElementById('adminModal');
+      const openAdminBtn = document.getElementById('openAdminBtn');
+      const closeAdminBtn = document.getElementById('closeAdminBtn');
+      const adminAuthView = document.getElementById('adminAuthView');
+      const adminPanelView = document.getElementById('adminPanelView');
+      const adminPassInput = document.getElementById('adminPassInput');
+      const adminLoginBtn = document.getElementById('adminLoginBtn');
+      const adminStatus = document.getElementById('adminStatus');
+
+      function setStatus(msg) { adminStatus.textContent = msg; }
+
+      openAdminBtn.addEventListener('click', function () {
+        adminModal.classList.add('open');
+        adminModal.setAttribute('aria-hidden', 'false');
+        setStatus('');
+      });
+
+      closeAdminBtn.addEventListener('click', function () {
+        adminModal.classList.remove('open');
+        adminModal.setAttribute('aria-hidden', 'true');
+      });
+
+      adminLoginBtn.addEventListener('click', function () {
+        if (adminPassInput.value.trim() === ADMIN_PASS) {
+          adminAuthView.style.display = 'none';
+          adminPanelView.style.display = 'flex';
+          setStatus('تم فتح لوحة التحكم');
+        } else {
+          setStatus('باسورد لوحة التحكم غلط');
+        }
+      });
+
+      document.getElementById('addLetterBtn').addEventListener('click', function () {
+        const title = document.getElementById('letterTitleInput').value.trim();
+        const body = document.getElementById('letterBodyInput').value.trim();
+        if (!body) return setStatus('اكتب نص الرسالة الأول');
+        giftData.letters.push({ title, body });
+        if (saveData()) {
+          renderAll();
+          document.getElementById('letterTitleInput').value = '';
+          document.getElementById('letterBodyInput').value = '';
+          setStatus('تمت إضافة الرسالة');
+        }
+      });
+
+      document.getElementById('addMemoryBtn').addEventListener('click', function () {
+        const date = document.getElementById('memoryDateInput').value.trim();
+        const text = document.getElementById('memoryTextInput').value.trim();
+        if (!date || !text) return setStatus('اكتب التاريخ والوصف');
+        giftData.memories.push({ date, text });
+        if (saveData()) {
+          renderAll();
+          document.getElementById('memoryDateInput').value = '';
+          document.getElementById('memoryTextInput').value = '';
+          setStatus('تمت إضافة التاريخ');
+        }
+      });
+
+      document.getElementById('addPhotoBtn').addEventListener('click', function () {
+        const fileInput = document.getElementById('photoFileInput');
+        const urlVal = document.getElementById('photoUrlInput').value.trim();
+        const caption = document.getElementById('photoCaptionInput').value.trim();
+
+        const pushPhoto = function (src) {
+          giftData.photos.push({ src, caption });
+          if (saveData()) {
+            renderAll();
+            fileInput.value = '';
+            document.getElementById('photoUrlInput').value = '';
+            document.getElementById('photoCaptionInput').value = '';
+            setStatus('تمت إضافة الصورة');
+          }
+        };
+
+        if (fileInput.files && fileInput.files[0]) {
+          const reader = new FileReader();
+          reader.onload = function () { pushPhoto(reader.result); };
+          reader.readAsDataURL(fileInput.files[0]);
+        } else if (urlVal) {
+          pushPhoto(urlVal);
+        } else {
+          setStatus('اختار صورة أو حط رابط');
+        }
+      });
+
+      // تسجيل الصوت
+      let mediaRecorder = null;
+      let audioChunks = [];
+      const startRecBtn = document.getElementById('startRecBtn');
+      const stopRecBtn = document.getElementById('stopRecBtn');
+
+      startRecBtn.addEventListener('click', async function () {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          return setStatus('المتصفح لا يدعم تسجيل الصوت');
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = function (e) {
+            if (e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = function () {
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            const reader = new FileReader();
+            reader.onload = function () {
+              const title = document.getElementById('voiceTitleInput').value.trim() || ('ريكورد ' + (giftData.voices.length + 1));
+              giftData.voices.push({ title, src: reader.result });
+              if (saveData()) {
+                renderAll();
+                document.getElementById('voiceTitleInput').value = '';
+                setStatus('تم حفظ الريكورد');
+              }
+            };
+            reader.readAsDataURL(blob);
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          startRecBtn.disabled = true;
+          stopRecBtn.disabled = false;
+          setStatus('جاري التسجيل...');
+        } catch (_) {
+          setStatus('تعذر الوصول للميكروفون');
+        }
+      });
+
+      stopRecBtn.addEventListener('click', function () {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+        startRecBtn.disabled = false;
+        stopRecBtn.disabled = true;
+      });
+
+      document.getElementById('exportBtn').addEventListener('click', function () {
+        const blob = new Blob([JSON.stringify(giftData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'nmnm-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        setStatus('تم تصدير النسخة الاحتياطية');
+      });
+
+      document.getElementById('clearDataBtn').addEventListener('click', function () {
+        giftData = { letters: [], memories: [], photos: [], voices: [] };
+        saveData();
+        renderAll();
+        setStatus('تم مسح كل الإضافات');
+      });
+
+      // العدّاد
       const startDate = new Date(2026, 5, 1, 0, 0, 0);
       function updateCounter() {
         const now = new Date();
         const diff = startDate - now;
         const ms = diff > 0 ? diff : Math.max(0, now - startDate);
         const total = Math.floor(ms / 1000);
-
         document.getElementById('days').textContent = Math.floor(total / 86400);
         document.getElementById('hours').textContent = String(Math.floor((total % 86400) / 3600)).padStart(2, '0');
         document.getElementById('minutes').textContent = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
         document.getElementById('seconds').textContent = String(total % 60).padStart(2, '0');
-
         document.getElementById('counterStatus').textContent = diff > 0
           ? `باقي على 1/6/2026: ${Math.floor(total / 86400)} يوم`
           : `المدة اللي عدّت من 1/6/2026 لحد دلوقتي: ${Math.floor(total / 86400)} يوم`;
       }
-
       updateCounter();
       setInterval(updateCounter, 1000);
     })();
