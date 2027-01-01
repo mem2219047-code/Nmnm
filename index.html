@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year — NMNM</title>
+  <title>NMNM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Alex+Brush&display=swap" rel="stylesheet">
@@ -50,12 +50,11 @@
     .envelope-wrap {
       position: relative; width: 100%; max-width: 370px; background: var(--cream);
       border-radius: 14px; box-shadow: 0 22px 50px rgba(0,0,0,.55);
-      overflow: hidden; border-top: 14px solid #fff;
+      overflow: hidden; border-top: 14px solid #fff; cursor: pointer; user-select: none;
     }
-    .envelope-top-title { text-align: center; font-family: 'Alex Brush', cursive; font-size: 38px; color: #7c1923; padding: 18px 12px 6px; cursor: pointer; user-select: none; }
-    .envelope-flap { height: 145px; background: linear-gradient(180deg, #f3e6cc 0%, #e7d4b3 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-    .envelope-body { height: 95px; background: linear-gradient(180deg, #efe1c5 0%, #e2cfa9 100%); }
-    .wax-seal { position: absolute; top: 122px; left: 50%; transform: translateX(-50%); width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #9b1d2b, var(--wax) 60%, var(--wax-dark)); pointer-events: none; }
+    .envelope-flap { height: 155px; background: linear-gradient(180deg, #f3e6cc 0%, #e7d4b3 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .envelope-body { height: 110px; background: linear-gradient(180deg, #efe1c5 0%, #e2cfa9 100%); }
+    .wax-seal { position: absolute; top: 132px; left: 50%; transform: translateX(-50%); width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #9b1d2b, var(--wax) 60%, var(--wax-dark)); pointer-events: none; }
 
     .pass-form { width: 100%; max-width: 310px; display: flex; align-items: center; gap: 10px; border-bottom: 1.5px solid rgba(247,238,220,.45); padding: 8px 6px; }
     .pass-form input { flex: 1; background: transparent; border: none; outline: none; color: var(--cream); font-family: 'Cairo', sans-serif; font-size: 18px; text-align: center; letter-spacing: 3px; }
@@ -114,7 +113,6 @@
       color: var(--cream); padding: 10px 20px; border-radius: 999px; font-family: 'Cairo', sans-serif; cursor: pointer;
     }
 
-    /* لوحة التحكم */
     .admin-modal {
       display: none; position: fixed; inset: 0; z-index: 50;
       background: rgba(15, 3, 6, 0.88); backdrop-filter: blur(6px);
@@ -146,7 +144,6 @@
     .admin-status { font-size: 13px; color: #9effc2; min-height: 20px; text-align: center; }
     .record-box { display: flex; gap: 8px; align-items: center; }
 
-    /* قوائم الحذف داخل لوحة التحكم */
     .manage-section {
       border-top: 1px dashed rgba(247,238,220,.25);
       padding-top: 12px;
@@ -174,8 +171,7 @@
 
   <main class="container">
     <section class="lock-screen" id="lockScreen">
-      <div class="envelope-wrap">
-        <div class="envelope-top-title" id="secretTitle" title="اضغط 5 مرات لفتح لوحة التحكم">happy new year</div>
+      <div class="envelope-wrap" id="secretEnvelope" title="اضغط 5 مرات لفتح لوحة التحكم">
         <div class="envelope-flap"></div>
         <div class="envelope-body"></div>
         <div class="wax-seal"></div>
@@ -243,7 +239,6 @@
     </section>
   </main>
 
-  <!-- نافذة لوحة التحكم -->
   <div class="admin-modal" id="adminModal" aria-hidden="true">
     <div class="admin-box">
       <div class="admin-head">
@@ -260,6 +255,15 @@
       </div>
 
       <div id="adminPanelView" style="display:none; flex-direction:column; gap:14px;">
+        <div class="field">
+          <label>تغيير باسورد الموقع</label>
+          <input type="text" id="newSitePassInput" placeholder="اكتب الباسورد الجديد للموقع..." />
+          <div class="admin-actions">
+            <button type="button" class="admin-btn" id="saveSitePassBtn">حفظ باسورد الموقع</button>
+            <button type="button" class="admin-btn secondary" id="resetSitePassBtn">إرجاع لـ MY CAT</button>
+          </div>
+        </div>
+
         <div class="field">
           <label>إضافة رسالة جديدة (عنوان اختياري + نص)</label>
           <input type="text" id="letterTitleInput" placeholder="مثال: my love" />
@@ -283,15 +287,16 @@
         </div>
 
         <div class="field">
-          <label>تسجيل ريكورد صوتي</label>
+          <label>ريكورد صوتي (رفع ملف أو تسجيل من الميكروفون)</label>
           <input type="text" id="voiceTitleInput" placeholder="اسم الريكورد (اختياري)" />
+          <input type="file" id="voiceFileInput" accept="audio/*" />
+          <button type="button" class="admin-btn" id="addVoiceFileBtn">رفع الملف الصوتي</button>
           <div class="record-box">
             <button type="button" class="admin-btn" id="startRecBtn">بدء التسجيل</button>
             <button type="button" class="admin-btn secondary" id="stopRecBtn" disabled>إيقاف وحفظ</button>
           </div>
         </div>
 
-        <!-- إدارة وحذف العناصر المضافة -->
         <div class="manage-section">
           <h4>إدارة وحذف الرسائل المضافة</h4>
           <div class="manage-list" id="manageLettersList"></div>
@@ -324,7 +329,8 @@
 
   <script>
     (function () {
-      const CORRECT_PASS = 'MY CAT';
+      const DEFAULT_SITE_PASS = 'MY CAT';
+      const SITE_PASS_KEY = 'nmnm_site_pass_v1';
       const ADMIN_PASS = 'mi2219047';
       const STORAGE_KEY = 'nmnm_gift_data_v1';
 
@@ -343,6 +349,24 @@
         }
       }
 
+      function getSitePass() {
+        try {
+          const saved = localStorage.getItem(SITE_PASS_KEY);
+          return saved && saved.trim() ? saved.trim() : DEFAULT_SITE_PASS;
+        } catch (_) {
+          return DEFAULT_SITE_PASS;
+        }
+      }
+
+      function setSitePass(newPass) {
+        try {
+          localStorage.setItem(SITE_PASS_KEY, newPass.trim());
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
       const passForm = document.getElementById('passForm');
       const lockScreen = document.getElementById('lockScreen');
       const mainContent = document.getElementById('mainContent');
@@ -354,7 +378,7 @@
 
       passForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (norm(passwordInput.value) === norm(CORRECT_PASS)) {
+        if (norm(passwordInput.value) === norm(getSitePass())) {
           errorMsg.textContent = '';
           lockScreen.classList.add('hidden');
           mainContent.classList.add('active');
@@ -397,7 +421,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(giftData));
           return true;
         } catch (_) {
-          setStatus('المساحة ممتلئة (غالباً بسبب حجم الصور/الريكوردات). احذف عناصر أو صدّر نسخة.');
+          setStatus('المساحة ممتلئة (غالباً بسبب حجم الملفات الصوتية/الصور). احذف عناصر أو صدّر نسخة.');
           return false;
         }
       }
@@ -519,34 +543,10 @@
           voicesSection.style.display = 'none';
         }
 
-        buildManageList(
-          'manageLettersList',
-          giftData.letters,
-          (it, i) => (it.title ? it.title + ' — ' : 'رسالة ' + (i + 1) + ': ') + (it.body || ''),
-          'letters',
-          'لا توجد رسائل مضافة'
-        );
-        buildManageList(
-          'manageMemoriesList',
-          giftData.memories,
-          (it) => (it.date || '') + ' — ' + (it.text || ''),
-          'memories',
-          'لا توجد تواريخ مضافة'
-        );
-        buildManageList(
-          'managePhotosList',
-          giftData.photos,
-          (it, i) => it.caption || ('صورة ' + (i + 1)),
-          'photos',
-          'لا توجد صور مضافة'
-        );
-        buildManageList(
-          'manageVoicesList',
-          giftData.voices,
-          (it, i) => it.title || ('ريكورد ' + (i + 1)),
-          'voices',
-          'لا توجد ريكوردات مضافة'
-        );
+        buildManageList('manageLettersList', giftData.letters, (it, i) => (it.title ? it.title + ' — ' : 'رسالة ' + (i + 1) + ': ') + (it.body || ''), 'letters', 'لا توجد رسائل مضافة');
+        buildManageList('manageMemoriesList', giftData.memories, (it) => (it.date || '') + ' — ' + (it.text || ''), 'memories', 'لا توجد تواريخ مضافة');
+        buildManageList('managePhotosList', giftData.photos, (it, i) => it.caption || ('صورة ' + (i + 1)), 'photos', 'لا توجد صور مضافة');
+        buildManageList('manageVoicesList', giftData.voices, (it, i) => it.title || ('ريكورد ' + (i + 1)), 'voices', 'لا توجد ريكوردات مضافة');
       }
 
       renderAll();
@@ -559,6 +559,7 @@
       const adminPassInput = document.getElementById('adminPassInput');
       const adminLoginBtn = document.getElementById('adminLoginBtn');
       const adminStatus = document.getElementById('adminStatus');
+      const newSitePassInput = document.getElementById('newSitePassInput');
 
       function setStatus(msg) { adminStatus.textContent = msg; }
 
@@ -570,10 +571,9 @@
 
       openAdminBtn.addEventListener('click', openAdminModal);
 
-      // اختصار فتح لوحة التحكم بـ 5 ضغطات على عنوان الظرف
       let secretTapCount = 0;
       let secretTapTimer = null;
-      document.getElementById('secretTitle').addEventListener('click', function () {
+      document.getElementById('secretEnvelope').addEventListener('click', function () {
         secretTapCount += 1;
         clearTimeout(secretTapTimer);
         secretTapTimer = setTimeout(function () { secretTapCount = 0; }, 1400);
@@ -592,10 +592,28 @@
         if (adminPassInput.value.trim() === ADMIN_PASS) {
           adminAuthView.style.display = 'none';
           adminPanelView.style.display = 'flex';
+          newSitePassInput.value = getSitePass();
           renderAll();
           setStatus('تم فتح لوحة التحكم');
         } else {
           setStatus('باسورد لوحة التحكم غلط');
+        }
+      });
+
+      document.getElementById('saveSitePassBtn').addEventListener('click', function () {
+        const val = newSitePassInput.value.trim();
+        if (!val) return setStatus('اكتب باسورد جديد الأول');
+        if (setSitePass(val)) {
+          setStatus('تم تحديث باسورد الموقع');
+        } else {
+          setStatus('تعذر حفظ الباسورد');
+        }
+      });
+
+      document.getElementById('resetSitePassBtn').addEventListener('click', function () {
+        if (setSitePass(DEFAULT_SITE_PASS)) {
+          newSitePassInput.value = DEFAULT_SITE_PASS;
+          setStatus('تم إرجاع باسورد الموقع إلى MY CAT');
         }
       });
 
@@ -650,6 +668,25 @@
         } else {
           setStatus('اختار صورة أو حط رابط');
         }
+      });
+
+      document.getElementById('addVoiceFileBtn').addEventListener('click', function () {
+        const voiceFileInput = document.getElementById('voiceFileInput');
+        const file = voiceFileInput.files && voiceFileInput.files[0];
+        if (!file) return setStatus('اختار ملف صوتي الأول');
+
+        const reader = new FileReader();
+        reader.onload = function () {
+          const title = document.getElementById('voiceTitleInput').value.trim() || file.name;
+          giftData.voices.push({ title, src: reader.result });
+          if (saveData()) {
+            renderAll();
+            voiceFileInput.value = '';
+            document.getElementById('voiceTitleInput').value = '';
+            setStatus('تم رفع الملف الصوتي');
+          }
+        };
+        reader.readAsDataURL(file);
       });
 
       let mediaRecorder = null;
