@@ -52,7 +52,7 @@
       border-radius: 14px; box-shadow: 0 22px 50px rgba(0,0,0,.55);
       overflow: hidden; border-top: 14px solid #fff;
     }
-    .envelope-top-title { text-align: center; font-family: 'Alex Brush', cursive; font-size: 38px; color: #7c1923; padding: 18px 12px 6px; }
+    .envelope-top-title { text-align: center; font-family: 'Alex Brush', cursive; font-size: 38px; color: #7c1923; padding: 18px 12px 6px; cursor: pointer; user-select: none; }
     .envelope-flap { height: 145px; background: linear-gradient(180deg, #f3e6cc 0%, #e7d4b3 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
     .envelope-body { height: 95px; background: linear-gradient(180deg, #efe1c5 0%, #e2cfa9 100%); }
     .wax-seal { position: absolute; top: 122px; left: 50%; transform: translateX(-50%); width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #9b1d2b, var(--wax) 60%, var(--wax-dark)); pointer-events: none; }
@@ -145,6 +145,28 @@
     .admin-btn.danger { background: #5a1018; }
     .admin-status { font-size: 13px; color: #9effc2; min-height: 20px; text-align: center; }
     .record-box { display: flex; gap: 8px; align-items: center; }
+
+    /* قوائم الحذف داخل لوحة التحكم */
+    .manage-section {
+      border-top: 1px dashed rgba(247,238,220,.25);
+      padding-top: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .manage-section h4 { font-size: 14px; color: var(--gold); }
+    .manage-list { display: flex; flex-direction: column; gap: 6px; }
+    .manage-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(0,0,0,.28); border: 1px solid rgba(247,238,220,.16);
+      border-radius: 10px; padding: 8px 10px; font-size: 13px;
+    }
+    .manage-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .del-item-btn {
+      background: #8a1624; border: 1px solid rgba(255,150,165,.45);
+      color: #fff; border-radius: 8px; padding: 4px 10px;
+      font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .manage-empty { font-size: 12px; color: rgba(247,238,220,.6); }
   </style>
 </head>
 <body>
@@ -153,7 +175,7 @@
   <main class="container">
     <section class="lock-screen" id="lockScreen">
       <div class="envelope-wrap">
-        <div class="envelope-top-title">happy new year</div>
+        <div class="envelope-top-title" id="secretTitle" title="اضغط 5 مرات لفتح لوحة التحكم">happy new year</div>
         <div class="envelope-flap"></div>
         <div class="envelope-body"></div>
         <div class="wax-seal"></div>
@@ -269,9 +291,30 @@
           </div>
         </div>
 
+        <!-- إدارة وحذف العناصر المضافة -->
+        <div class="manage-section">
+          <h4>إدارة وحذف الرسائل المضافة</h4>
+          <div class="manage-list" id="manageLettersList"></div>
+        </div>
+
+        <div class="manage-section">
+          <h4>إدارة وحذف التواريخ المضافة</h4>
+          <div class="manage-list" id="manageMemoriesList"></div>
+        </div>
+
+        <div class="manage-section">
+          <h4>إدارة وحذف الصور</h4>
+          <div class="manage-list" id="managePhotosList"></div>
+        </div>
+
+        <div class="manage-section">
+          <h4>إدارة وحذف الريكوردات</h4>
+          <div class="manage-list" id="manageVoicesList"></div>
+        </div>
+
         <div class="admin-actions">
           <button type="button" class="admin-btn secondary" id="exportBtn">تصدير JSON</button>
-          <button type="button" class="admin-btn danger" id="clearDataBtn">مسح الإضافات</button>
+          <button type="button" class="admin-btn danger" id="clearDataBtn">مسح كل الإضافات</button>
         </div>
       </div>
 
@@ -331,7 +374,6 @@
         lockScreen.classList.remove('hidden');
       });
 
-      // بيانات الإضافات
       function loadData() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -355,9 +397,46 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(giftData));
           return true;
         } catch (_) {
-          setStatus('المساحة ممتلئة (غالباً بسبب حجم الصور/الريكوردات). استخدم تصدير أو قلل الحجم.');
+          setStatus('المساحة ممتلئة (غالباً بسبب حجم الصور/الريكوردات). احذف عناصر أو صدّر نسخة.');
           return false;
         }
+      }
+
+      function buildManageList(containerId, items, getLabel, type, emptyText) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'manage-empty';
+          empty.textContent = emptyText;
+          container.appendChild(empty);
+          return;
+        }
+
+        items.forEach(function (item, idx) {
+          const row = document.createElement('div');
+          row.className = 'manage-row';
+
+          const lbl = document.createElement('div');
+          lbl.className = 'manage-label';
+          lbl.textContent = getLabel(item, idx);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'del-item-btn';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', function () {
+            giftData[type].splice(idx, 1);
+            if (saveData()) {
+              renderAll();
+              setStatus('تم الحذف');
+            }
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(delBtn);
+          container.appendChild(row);
+        });
       }
 
       function renderAll() {
@@ -439,11 +518,39 @@
         } else {
           voicesSection.style.display = 'none';
         }
+
+        buildManageList(
+          'manageLettersList',
+          giftData.letters,
+          (it, i) => (it.title ? it.title + ' — ' : 'رسالة ' + (i + 1) + ': ') + (it.body || ''),
+          'letters',
+          'لا توجد رسائل مضافة'
+        );
+        buildManageList(
+          'manageMemoriesList',
+          giftData.memories,
+          (it) => (it.date || '') + ' — ' + (it.text || ''),
+          'memories',
+          'لا توجد تواريخ مضافة'
+        );
+        buildManageList(
+          'managePhotosList',
+          giftData.photos,
+          (it, i) => it.caption || ('صورة ' + (i + 1)),
+          'photos',
+          'لا توجد صور مضافة'
+        );
+        buildManageList(
+          'manageVoicesList',
+          giftData.voices,
+          (it, i) => it.title || ('ريكورد ' + (i + 1)),
+          'voices',
+          'لا توجد ريكوردات مضافة'
+        );
       }
 
       renderAll();
 
-      // لوحة التحكم
       const adminModal = document.getElementById('adminModal');
       const openAdminBtn = document.getElementById('openAdminBtn');
       const closeAdminBtn = document.getElementById('closeAdminBtn');
@@ -455,10 +562,25 @@
 
       function setStatus(msg) { adminStatus.textContent = msg; }
 
-      openAdminBtn.addEventListener('click', function () {
+      function openAdminModal() {
         adminModal.classList.add('open');
         adminModal.setAttribute('aria-hidden', 'false');
         setStatus('');
+      }
+
+      openAdminBtn.addEventListener('click', openAdminModal);
+
+      // اختصار فتح لوحة التحكم بـ 5 ضغطات على عنوان الظرف
+      let secretTapCount = 0;
+      let secretTapTimer = null;
+      document.getElementById('secretTitle').addEventListener('click', function () {
+        secretTapCount += 1;
+        clearTimeout(secretTapTimer);
+        secretTapTimer = setTimeout(function () { secretTapCount = 0; }, 1400);
+        if (secretTapCount >= 5) {
+          secretTapCount = 0;
+          openAdminModal();
+        }
       });
 
       closeAdminBtn.addEventListener('click', function () {
@@ -470,6 +592,7 @@
         if (adminPassInput.value.trim() === ADMIN_PASS) {
           adminAuthView.style.display = 'none';
           adminPanelView.style.display = 'flex';
+          renderAll();
           setStatus('تم فتح لوحة التحكم');
         } else {
           setStatus('باسورد لوحة التحكم غلط');
@@ -529,7 +652,6 @@
         }
       });
 
-      // تسجيل الصوت
       let mediaRecorder = null;
       let audioChunks = [];
       const startRecBtn = document.getElementById('startRecBtn');
@@ -596,7 +718,6 @@
         setStatus('تم مسح كل الإضافات');
       });
 
-      // العدّاد
       const startDate = new Date(2026, 5, 1, 0, 0, 0);
       function updateCounter() {
         const now = new Date();
